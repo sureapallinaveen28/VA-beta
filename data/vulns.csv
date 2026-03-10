@@ -1,0 +1,110 @@
+id,title,description,cvss,port,service,severity
+CVE-2021-41773,Apache Path Traversal,Path traversal vulnerability in Apache HTTP Server 2.4.49,8.1,80,http,critical
+CVE-2021-44228,Log4Shell,Remote code execution in Apache Log4j2,10.0,8080,http,critical
+CVE-2022-22965,Spring4Shell,Remote code execution in Spring Framework,9.8,8080,http,critical
+CVE-2021-34527,PrintNightmare,Remote code execution in Windows Print Spooler,8.8,445,smb,critical
+CVE-2020-1472,Zerologon,Privilege escalation in Netlogon,10.0,445,smb,critical
+CVE-2019-0708,BlueKeep,Remote code execution in Remote Desktop Services,9.8,3389,rdp,critical
+CVE-2017-0144,EternalBlue,Remote code execution in SMBv1,9.3,445,smb,critical
+CVE-2016-9843,zlib Memory Corruption,Memory corruption in zlib library,9.8,80,http,high
+CVE-2022-0540,Debian OpenSSL Privilege Escalation,Privilege escalation in OpenSSL on Debian,8.8,443,https,high
+CVE-2021-3807, Citadel Malware Bot,Active command and control communication detected,9.1,80,http,high
+CVE-2020-15505,MobileIron RCE,Remote code execution in MobileIron MDM,9.8,443,https,critical
+CVE-2019-11510, Pulse Secure VPN RCE,Arbitrary file disclosure in Pulse Secure VPN,10.0,443,https,critical
+CVE-2018-7600, Drupalgeddon2,Remote code execution in Drupal,9.8,80,http,critical
+CVE-2017-5638, Struts RCE,Remote code execution in Apache Struts,10.0,80,http,critical
+CVE-2023-22515, Atlassian Confluence RCE,Remote code execution in Confluence,10.0,8090,http,critical
+CVE-2022-26134, Atlassian OGNL Injection,Remote code execution in Atlassian Confluence,9.8,8090,http,critical
+CVE-2021-26855, Exchange SSRF,Server-side request forgery in Microsoft Exchange,9.1,443,https,critical
+CVE-2022-41080, Exchange RCE,Remote code execution via PowerShell,8.1,443,https,high
+CVE-2019-19781, Citrix ADC RCE,Remote code execution in Citrix ADC,9.8,443,https,critical
+CVE-2020-5902, F5 BIG-IP RCE,Remote code execution in F5 BIG-IP,9.9,443,https,critical
+CVE-2023-29360, WinRAR RCE,Remote code execution via archive extraction,7.8,80,http,high
+CVE-2022-1292, OpenSSL Command Injection,Command injection in OpenSSL,9.8,443,https,critical
+CVE-2021-40444, MSHTML RCE,Remote code execution in MSHTML,8.8,80,http,high
+CVE-2021-45046, Log4j DoS,Denial of service in Log4j,3.7,8080,http,medium
+CVE-2022-31197, PostgreSQL RCE,Remote code execution in PostgreSQL,8.8,5432,postgres,high
+CVE-2019-10172, PostgreSQL Privilege Escalation,Privilege escalation in PostgreSQL,8.8,5432,postgres,high
+CVE-2021-23214, MySQL Privilege Escalation,Privilege escalation in MySQL,8.8,3306,mysql,high
+CVE-2021-45046, Log4j Disclosure,Information disclosure in Log4j Information,4.3,8080,http,medium
+CVE-2022-23131, Panel Vulnerability,Authentication bypass in Panel PHP,9.8,80,http,critical
+CVE-2020-7246, OpenSMTPD RCE,Remote code execution in OpenSMTPD,8.2,25,smtp,high
+CVE-2019-18935, Telerik UI RCE,Remote code execution in Telerik UI,9.8,80,http,critical
+CVE-2020-3452, Cisco ASA XSS,Cross-site scripting in Cisco ASA,6.1,443,https,medium
+CVE-2018-0171, Cisco IOS RCE,Remote code execution in Cisco IOS,9.8,23,telnet,critical
+CVE-2020-3241, Cisco UCS Director RCE,Remote code execution in Cisco UCS Director,9.1,443,https,high
+CVE-2021-1497, Cisco HyperFlex RCE,Remote code execution in Cisco HyperFlex,9.1,443,https,high
+CVE-2021-1472, Cisco IOS XE RCE,Remote code execution in Cisco IOS XE,8.6,443,https,high
+CVE-2022-20825, Cisco ASR RCE,Remote code execution in Cisco ASR,8.6,443,https,high
+CVE-2023-20198, Cisco IOS XE Zero-Day,Command injection in Cisco IOS XE,10.0,443,https,critical
+CVE-2021-22144, Fortinet FortiWeb RCE,Remote code execution in FortiWeb,8.2,443,https,high
+CVE-2022-40684, Fortinet FortiOS RCE,Remote code execution in FortiOS,9.1,443,https,critical
+CVE-2021-40539, Zoho ManageEngine RCE,Remote code execution in Zoho ManageEngine,9.8,443,https,critical
+CVE-2020-12271, Palo Alto PAN-OS RCE,Remote code execution in PAN-OS,9.0,443,https,high
+CVE-2021-3064, Palo Alto Networks RCE,Remote code execution in Palo Alto Networks,8.1,443,https,high
+CVE-2022-0028, Palo Alto URL Filtering Bypass,URL filtering bypass in PAN-OS,5.8,443,https,medium
+CVE-2021-22991, F5 BIG-IP iControl RCE,Remote code execution in F5 iControl,8.8,443,https,high
+CVE-2020-5902, F5 BIG-IP TMUI RCE,Remote code execution in F5 BIG-IP TMUI,9.9,443,https,critical
+CVE-2021-22986, F5 BIG-IP APM RCE,Remote code execution in F5 BIG-IP APM,9.0,443,https,high
+CVE-2022-1388, F5 BIG-IP iControl RCE,Remote code execution in F5 BIG-IP iControl,9.8,443,https,critical
+CVE-2023-46789, F5 BIG-IP RCE,Remote code execution in F5 BIG-IP,9.8,443,https,critical
+CVE-2023-46850, Ivanti Connect Secure RCE,Remote code execution in Ivanti Connect Secure,9.1,443,https,critical
+CVE-2024-21887, Ivanti Connect Secure RCE,Command injection in Ivanti Connect Secure,9.1,443,https,critical
+CVE-2024-21893, Ivanti Policy Secure RCE,Command injection in Ivanti Policy Secure,9.1,443,https,critical
+CVE-2022-47966,ManageEngine ADAudit Plus RCE,Remote code execution in ManageEngine ADAudit Plus,9.8,8080,http,critical
+CVE-2023-22518, Atlassian Confluence RCE,Remote code execution in Confluence Data Center,10.0,8090,http,critical
+CVE-2023-22515, Atlassian Confluence RCE,Remote code execution in Confluence,10.0,8090,http,critical
+CVE-2024-0012, Palo Alto PAN-OS Management Interface Auth Bypass,Authentication bypass in PAN-OS management,7.8,443,https,high
+CVE-2024-3400, Palo Alto PAN-OS RCE,Remote code execution in PAN-OS GlobalProtect,10.0,443,https,critical
+CVE-2024-27198, TeamCity RCE,Remote code execution in JetBrains TeamCity,9.8,8111,http,critical
+CVE-2024-28995, SolarWinds Serv-U RCE,Path traversal in SolarWinds Serv-U,8.6,443,https,high
+CVE-2024-23897, Jenkins RCE,Arbitrary file read in Jenkins,9.8,8080,http,critical
+CVE-2023-50164, Apache Struts RCE,Remote code execution in Apache Struts 2,9.8,8080,http,critical
+CVE-2024-21650, Zabbix RCE,Remote code execution in Zabbix Frontend,9.8,80,http,critical
+CVE-2024-23829, Jenkins CLI Arbitrary File Read,Arbitrary file read in Jenkins CLI,4.3,8080,http,medium
+CVE-2023-44487, HTTP/2 Rapid Reset Attack,Denial of service via HTTP/2,7.5,443,https,high
+CVE-2024-0567, GnuTLS Certificate Verification Bypass,Certificate verification bypass in GnuTLS,7.5,443,https,high
+CVE-2024-1086, Linux Kernel Privilege Escalation,Privilege escalation in Linux kernel netfilter,7.8,80,http,high
+CVE-2023-46805, Cisco AnyConnect Stealth Vulnerability,Information disclosure in Cisco AnyConnect,5.3,443,https,medium
+CVE-2024-20353, Cisco ASA and FTD Denial of Service,Denial of service in Cisco ASA/FTD,8.6,443,https,high
+CVE-2024-21413, Microsoft Outlook RCE,Remote code execution via email,8.1,80,http,high
+CVE-2024-20698, Windows Kerberos Elevation of Privilege,Privilege escalation via Kerberos,8.1,88,kerberos,high
+CVE-2024-21410, Windows Remote Desktop Licensing Bypass,Bypass of RD Licensing,7.5,3389,rdp,high
+CVE-2024-21318, Windows Remote Code Execution,Remote code execution in Windows kernel,8.8,445,smb,high
+CVE-2024-29972, VMware Tools Privilege Escalation,Privilege escalation in VMware Tools,8.1,80,http,high
+CVE-2024-22252, VMware ESXi Use-After-Free,Use-after-free in XHCI USB controller,7.8,443,https,high
+CVE-2024-22262, VMware Workstation Use-After-Free,Use-after-free in USB controller,7.8,443,https,high
+CVE-2024-2899, SolarWinds Serv-U Path Traversal,Path traversal in Serv-U,8.6,443,https,high
+CVE-2024-23897, Jenkins Arbitrary File Read,Arbitrary file read via CLI processing,9.8,8080,http,critical
+CVE-2024-27198, TeamCity Authentication Bypass,Authentication bypass in TeamCity,9.8,8111,http,critical
+CVE-2024-4577, PHP-CGI RCE,Remote code execution in PHP-CGI on Windows,9.8,80,http,critical
+CVE-2024-2961, glibc Buffer Overflow,Buffer overflow in glibc's iconv,9.8,80,http,critical
+CVE-2024-3094,XZ Utils Backdoor,Malicious code in xz-utils,10.0,22,ssh,critical
+CVE-2024-5806,Progress MOVEit Transfer RCE,Remote code execution in MOVEit Transfer SFTP,8.6,443,https,high
+CVE-2024-5806,Sophos Firewall RCE,Remote code execution in Sophos Firewall,9.8,443,https,critical
+CVE-2024-0012,Palo Alto Networks PAN-OS Management Auth Bypass,Authentication bypass in PAN-OS management interface,7.8,443,https,high
+CVE-2024-3400,Palo Alto Networks PAN-OS RCE,Command injection in GlobalProtect feature,10.0,443,https,critical
+CVE-2024-21887,Ivanti Connect Secure RCE,Command injection in Ivanti Connect Secure,9.1,443,https,critical
+CVE-2024-21893,Ivanti Policy Secure RCE,Command injection in Ivanti Policy Secure Gateway,9.1,443,https,critical
+CVE-2024-20353,Cisco ASA and FTD DoS,Denial of service via malformed packets,8.6,443,https,high
+CVE-2024-20418,Cisco IOS XE RCE,Remote code execution in Cisco IOS XE,8.6,443,https,high
+CVE-2024-20419,Cisco ASA and FTD Denial of Service,Denial of service vulnerability,8.6,443,https,high
+CVE-2023-7028,GitLab Account Takeover,Account takeover via password reset,10.0,443,https,critical
+CVE-2023-4863,Chrome Heap Buffer Overflow,Heap buffer overflow in WebP,8.8,80,http,high
+CVE-2023-36884,Microsoft Office RCE,Remote code execution via Office documents,8.8,80,http,high
+CVE-2023-36584,Microsoft Windows Kernel Privilege Escalation,Privilege escalation via Windows Kernel,7.8,445,smb,high
+CVE-2023-36884,Wordpress Elementor Pro RCE,Remote code execution in Elementor Pro,9.9,80,http,critical
+CVE-2023-35877,Joomla! RCE,Remote code execution in Joomla,9.8,80,http,critical
+CVE-2023-28252,Microsoft Windows HTTP RCE,Remote code execution via HTTP,9.8,80,http,critical
+CVE-2023-29360,WinRAR RCE,Remote code execution via archive,7.8,80,http,high
+CVE-2023-22515,Atlassian Confluence Data Center RCE,Remote code execution,10.0,8090,http,critical
+CVE-2023-46750,F5 BIG-IP iControl RCE,Remote code execution,9.9,443,https,critical
+CVE-2023-48788,Fortinet FortiOS RCE,Remote code execution,8.1,443,https,high
+CVE-2023-46850,Ivanti Connect Secure RCE,Remote code execution,9.1,443,https,critical
+CVE-2023-46805,Cisco AnyConnect Information Disclosure,Information disclosure,5.3,443,https,medium
+CVE-2023-44487,HTTP/2 Rapid Reset Attack,Denial of service,7.5,443,https,high
+CVE-2023-42793,JetBrains TeamCity RCE,Remote code execution,9.8,8111,http,critical
+CVE-2023-41015,Wordpress Bricks Builder RCE,Remote code execution,9.9,80,http,critical
+CVE-2023-22518,Atlassian Confluence RCE,Remote code execution,10.0,8090,http,critical
+CVE-2023-22515,Atlassian Confluence RCE,Remote code execution,10.0,8090,http,critical
+

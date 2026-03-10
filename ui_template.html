@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Vulnerability Scanner</title>
+    <style>
+      :root {
+        --bg: #060a14;
+        --panel: rgba(20, 30, 50, 0.85);
+        --text: #e8f1ff;
+        --muted: rgba(232, 241, 255, 0.7);
+        --accent: #4c7cff;
+        --accent2: #4cffc6;
+        --border: rgba(255, 255, 255, 0.08);
+        --glow: rgba(76, 124, 255, 0.35);
+        --danger: #ff5a5a;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        margin: 0;
+        padding: 0;
+        background: radial-gradient(circle at top, rgba(76, 124, 255, 0.35), transparent 50%),
+          radial-gradient(circle at bottom, rgba(76, 255, 198, 0.18), transparent 55%),
+          linear-gradient(135deg, var(--bg) 0%, #03050f 100%);
+        color: var(--text);
+        min-height: 100vh;
+      }
+
+      .container {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 28px 20px 48px;
+      }
+
+      h1 {
+        margin-top: 0;
+        font-size: 2.2rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        text-shadow: 0 0 18px rgba(76, 124, 255, 0.65);
+      }
+
+      form {
+        display: grid;
+        gap: 16px;
+        padding: 22px;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        background: var(--panel);
+        box-shadow: 0 28px 55px rgba(0, 0, 0, 0.35);
+        backdrop-filter: blur(14px);
+      }
+
+      label {
+        display: block;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--muted);
+      }
+
+      input[type="text"],
+      input[type="number"],
+      input[type="file"],
+      textarea,
+      select {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.05);
+        color: var(--text);
+        font-size: 0.95rem;
+        outline: none;
+        transition: border 160ms ease, box-shadow 160ms ease;
+      }
+
+      input:focus,
+      textarea:focus,
+      select:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 4px rgba(76, 124, 255, 0.16);
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      @media (max-width: 640px) {
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+      }
+
+      button {
+        border: none;
+        padding: 12px 18px;
+        border-radius: 14px;
+        background: linear-gradient(120deg, var(--accent), var(--accent2));
+        color: #061832;
+        font-weight: 700;
+        cursor: pointer;
+        letter-spacing: 0.02em;
+        box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
+        transition: transform 160ms ease, box-shadow 160ms ease;
+      }
+
+      button:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 18px 34px rgba(0, 0, 0, 0.45);
+      }
+
+      button:active {
+        transform: translateY(0);
+        box-shadow: 0 12px 20px rgba(0, 0, 0, 0.35);
+      }
+
+      .results {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 24px;
+        background: rgba(15, 22, 38, 0.8);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+      }
+
+      .results th,
+      .results td {
+        padding: 12px 10px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 0.9rem;
+      }
+
+      .results th {
+        text-align: left;
+        background: rgba(255, 255, 255, 0.06);
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+
+      .results tr:nth-child(even) td {
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .flash {
+        padding: 14px 16px;
+        border-radius: 14px;
+        margin-bottom: 14px;
+        font-weight: 600;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .flash.error {
+        background: rgba(255, 90, 90, 0.14);
+        border-color: rgba(255, 74, 74, 0.3);
+        color: #ffc6c6;
+      }
+
+      .flash.success {
+        background: rgba(76, 255, 198, 0.14);
+        border-color: rgba(76, 255, 182, 0.35);
+        color: #c8fff0;
+      }
+
+      .section-title {
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--accent);
+        margin-bottom: 8px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--border);
+        grid-column: 1 / -1;
+      }
+
+      .checkbox-group {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .checkbox-group input[type="checkbox"] {
+        width: auto;
+      }
+
+      .checkbox-group label {
+        display: inline;
+        font-weight: normal;
+      }
+
+      @media (max-width: 640px) {
+        .container {
+          padding: 18px 12px 30px;
+        }
+
+        form {
+          padding: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Vulnerability Scanner</h1>
+
+      <!-- Flash Messages Placeholder -->
+      <div class="flash success">Scan complete! Found 3 open ports, 2 potential vulnerabilities.</div>
+
+      <form method="post" enctype="multipart/form-data">
+        <div class="section-title">Target Configuration</div>
+
+        <label for="target">Target (IP, Hostname, or URL)</label>
+        <input id="target" name="target" type="text" placeholder="e.g., 192.168.1.1, example.com, https://example.com" required />
+
+        <div class="form-row">
+          <div>
+            <label for="scan_mode">Scan Mode</label>
+            <select id="scan_mode" name="scan_mode">
+              <option value="quick">Quick Scan (Common Ports)</option>
+              <option value="full">Full Scan (All Ports)</option>
+              <option value="web">Web Focus (HTTP/HTTPS)</option>
+              <option value="custom">Custom Ports</option>
+            </select>
+          </div>
+          <div>
+            <label for="ports">Custom Ports (comma separated, optional)</label>
+            <input id="ports" name="ports" type="text" placeholder="22,80,443,8080" />
+          </div>
+        </div>
+
+        <div class="section-title">Scan Options</div>
+
+        <div class="form-row">
+          <div>
+            <label for="timeout">Timeout (seconds)</label>
+            <input id="timeout" name="timeout" type="number" step="0.1" value="1.0" min="0.1" max="30" />
+          </div>
+          <div>
+            <label for="threads">Threads</label>
+            <input id="threads" name="threads" type="number" value="10" min="1" max="100" />
+          </div>
+        </div>
+
+        <div class="checkbox-group">
+          <input type="checkbox" id="show_banner" name="show_banner" />
+          <label for="show_banner">Show captured banners</label>
+        </div>
+
+        <div class="section-title">Vulnerability Database</div>
+
+        <div class="checkbox-group">
+          <input type="checkbox" id="use_default_db" name="use_default_db" checked />
+          <label for="use_default_db">Use default vulnerability database (vulns.csv)</label>
+        </div>
+
+        <label for="csv_file">Upload Custom CSV (optional)</label>
+        <input id="csv_file" name="csv_file" type="file" accept=".csv" />
+
+        <label for="db_url">Or Load from URL (CSV/JSON)</label>
+        <input id="db_url" name="db_url" type="text" placeholder="https://example.com/vulns.csv" />
+
+        <div class="section-title">Plugin Configuration (Advanced)</div>
+
+        <div class="form-row">
+          <div>
+            <label for="enable_plugins">Enable Plugins (comma separated)</label>
+            <input id="enable_plugins" name="enable_plugins" type="text" placeholder="SSH Checker, SSL/TLS Checker" />
+          </div>
+          <div>
+            <label for="disable_plugins">Disable Plugins (comma separated)</label>
+            <input id="disable_plugins" name="disable_plugins" type="text" placeholder="FTP Checker" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit">Run Scan</button>
+          <small>Results appear below</small>
+        </div>
+      </form>
+
+      <!-- Results Table -->
+      <table class="results">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Status</th>
+            <th>Port</th>
+            <th>Service</th>
+            <th>Severity</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>port-80</td>
+            <td>Port 80 (http)</td>
+            <td>open</td>
+            <td>80</td>
+            <td>http</td>
+            <td>info</td>
+          </tr>
+          <tr>
+            <td>port-443</td>
+            <td>Port 443 (https)</td>
+            <td>open</td>
+            <td>443</td>
+            <td>https</td>
+            <td>info</td>
+          </tr>
+          <tr>
+            <td>CVE-2021-44228</td>
+            <td>Log4Shell</td>
+            <td>potential</td>
+            <td>8080</td>
+            <td>http</td>
+            <td>critical</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </body>
+</html>
+

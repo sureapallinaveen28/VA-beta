@@ -1,0 +1,17 @@
+[project]
+name = "vuln-scanner"
+version = "0.1.0"
+description = "A simple vulnerability scanner framework"
+authors = [ { name = "Your Name" } ]
+
+[tool.poetry.dependencies]
+python = "^3.9"
+
+[tool.poetry.dev-dependencies]
+pytest = "^7.0"
+flask = "^2.3"
+
+[tool.poetry.scripts]
+vuln-scanner = "vuln_scanner.cli:main"
+vuln-scanner-gui = "vuln_scanner.ui:main"
+vuln-scanner-web = "vuln_scanner.web:main"

@@ -1,0 +1,9 @@
+# Add runtime dependencies here
+flask
+requests
+
+# Test dependencies
+pytest
+
+# For SSL/TLS checking (included in stdlib)
+# For socket operations (included in stdlib)
